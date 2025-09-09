@@ -1,4 +1,93 @@
+<section class="max-w-7xl mx-auto px-6 py-12 space-y-20">
 
-<h1 class="text-4xl font-bold">Welcome to CraftsConnect</h1>
-<p class="mt-3">Connecting rural artisans to buyers. Explore state-wise traditional crafts.</p>
-<a class="inline-block mt-4 px-4 py-2 bg-amber-700 text-white rounded" href="/marketplace">Explore Marketplace</a>
+<!-- 1. Hero Section with Full Image and Overlayed Quote -->
+<section class="relative w-full h-[500px] rounded-lg overflow-hidden shadow-lg">
+  <!-- Background Image -->
+  <img src="https://media.istockphoto.com/id/484824302/photo/rajasthan-puppets.jpg?s=612x612&w=0&k=20&c=l8r0Mchfcm6vrJXzKWeszLwkYUB8C5_XSbpjzG8St94=" 
+       alt="Artisans at work with traditional crafts" 
+       class="w-full h-full object-cover" />
+
+  <!-- Dark overlay for contrast -->
+  <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+  <!-- Quote Text -->
+  <div class="absolute inset-0 flex items-center justify-center px-6">
+    <h1 class="text-white text-4xl md:text-5xl font-extrabold text-center leading-snug drop-shadow-lg">
+      “Crafting stories with every thread,<br> weaving the soul of India’s heritage.”
+    </h1>
+  </div>
+</section>
+
+  <!-- 2. Curated Collections & Categories (Cards with Circular Images Inside) -->
+<section>
+  <h2 class="text-3xl font-semibold mb-4 text-amber-700">Curated Collections & Categories</h2>
+  <p class="mb-6 text-gray-700 max-w-4xl">
+    Explore thematic collections such as <strong>Home Décor</strong>, <strong>Festive Gifts</strong>, and <strong>Artisan Stories</strong> — thoughtfully organized for easy browsing.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+    <!-- Home Décor -->
+    <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+      <img src="https://images.unsplash.com/photo-1747691363094-57243a964953?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+           alt="Home Décor"
+           class="w-32 h-32 rounded-full object-cover mb-4 border-4 border-amber-700 shadow-sm" />
+      <h3 class="font-semibold text-xl mb-2">Home Décor</h3>
+      <p class="text-gray-600 text-sm">Beautify your space with handcrafted decor from across India.</p>
+    </div>
+
+    <!-- Festive Gifts -->
+    <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+      <img src="https://images.unsplash.com/photo-1751906491847-6f6712b145af?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+           alt="Festive Gifts"
+           class="w-32 h-32 rounded-full object-cover mb-4 border-4 border-amber-700 shadow-sm" />
+      <h3 class="font-semibold text-xl mb-2">Festive Gifts</h3>
+      <p class="text-gray-600 text-sm">Unique, handcrafted gifts perfect for every festival and celebration.</p>
+    </div>
+
+    <!-- Artisan Stories -->
+    <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+      <img src="https://images.unsplash.com/photo-1716876995651-1ff85b65a6d9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fEFydGVzaW9uJTIwc3RvcmllcyUyMGluZGlhbiUyMGNyYWZ0c3xlbnwwfHwwfHx8MA%3D%3D"
+           alt="Artisan Stories"
+           class="w-32 h-32 rounded-full object-cover mb-4 border-4 border-amber-700 shadow-sm" />
+      <h3 class="font-semibold text-xl mb-2">Artisan Stories</h3>
+      <p class="text-gray-600 text-sm">Connect with the makers and their timeless crafts.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- 3. Artisan Spotlights & Stories -->
+  <section>
+    <h2 class="text-3xl font-semibold mb-4 text-amber-700">Artisan Spotlights & Stories</h2>
+    <p class="mb-6 text-gray-700 max-w-4xl">
+      Meet the creators behind your favorite crafts. Every piece tells a story of tradition, passion, and skill.
+    </p>
+    <div class="bg-sky-200 rounded-lg shadow p-6 flex flex-col md:flex-row items-center gap-6 ">
+      <img src="https://images.unsplash.com/photo-1544031089-296448e3ebfa?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Artisan Portrait" class="w-48 rounded-lg object-cover" />
+      <div>
+        <h3 class="font-semibold text-xl mb-2">Radha Bai - Weaver from Rajasthan</h3>
+        <p class="text-gray-600">
+          Radha’s family has woven textiles for generations. Her vibrant fabrics bring Rajasthan’s heritage to life, handwoven using age-old techniques.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. State-Specific Filters -->
+  <section>
+    <h2 class="text-3xl font-semibold mb-4 text-amber-700">Explore by State</h2>
+    <p class="mb-6 text-gray-700 max-w-4xl">
+      Discover the unique handicrafts of each Indian state. From Kerala’s coir products to Kashmir’s exquisite shawls.
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-6 text-center">
+      <% const states = ['Rajasthan', 'Kerala', 'Kashmir', 'Punjab', 'Gujarat', 'West Bengal']; %>
+      <% states.forEach(state => { %>
+        <a href="/marketplace?state=<%= state %>" class="px-4 py-2 bg-amber-700 text-white rounded hover:bg-amber-800 transition">
+          <%= state %>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  
+
+</section>

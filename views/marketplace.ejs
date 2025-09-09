@@ -1,6 +1,32 @@
 <% if(curr_user_crafts[0]){ %> <!-- Display to only seller  -->
 <h2 class="text-2xl font-bold">My Listings</h2><br>
   <% } %>
+  <br>
+
+
+<form method="GET" action="/marketplace" class="my-3 flex gap-2 flex-wrap">
+  <!-- State Dropdown -->
+  <select name="state" onchange="this.form.submit()" class="border px-2 py-1 rounded">
+    <option value="">All States</option>
+    <% states.forEach(s => { %>
+      <option value="<%= s %>" <%= selectedState === s ? 'selected' : '' %>><%= s %></option>
+    <% }) %>
+  </select>
+
+  <!-- Search Bar -->
+  <input 
+    type="text" 
+    name="search" 
+    placeholder="Search crafts..." 
+    value="<%= searchQuery || '' %>" 
+    class="border px-2 py-1 rounded w-full md:w-64"
+  />
+
+  <button type="submit" class="bg-amber-700 text-white px-3 py-1 rounded">Search</button>
+</form>
+
+
+
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
   <% curr_user_crafts.forEach(curr_user_craft => { %>
     <div class="bg-white rounded-lg p-4 shadow">
@@ -24,14 +50,14 @@
 <br>
 <h2 class="text-2xl font-bold">Marketplace</h2>
 
-<form method="GET" action="/marketplace" class="my-3">
+<!-- <form method="GET" action="/marketplace" class="my-3">
   <select name="state" onchange="this.form.submit()" class="border px-2 py-1 rounded">
     <option value="">All States</option>
     <% states.forEach(s => { %>
       <option value="<%= s %>" <%= selectedState===s ? 'selected' : '' %>><%= s %></option>
     <% }) %>
   </select>
-</form>
+</form> -->
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
   <% crafts.forEach(craft => { %>

@@ -5,12 +5,19 @@ const Order = require('../models/order');
 // list crafts, optional ?state=Karnataka
 exports.listCrafts = async (req, res) => {
   const filter = {};
-  if (req.query.state) filter.originState = req.query.state;
+  const searchQuery = req.query.search || '';
+  const selectedState = req.query.state || '';
+
+  if (selectedState) filter.originState = selectedState;
+
+  if (searchQuery) {
+    // Case-insensitive regex search on name
+    filter.name = { $regex: searchQuery, $options: 'i' };
+  }
+
   try {
     const crafts = await Craft.find(filter).populate('seller').sort({ createdAt: -1 });
-    // get distinct states for filter dropdown
     const states = await Craft.distinct('originState');
-    //console.log(crafts);
 
     let curr_user_crafts = [];
     let role = null;
@@ -18,12 +25,20 @@ exports.listCrafts = async (req, res) => {
     if (req.session.user) {
       curr_user_crafts = await Craft.find({ seller: req.session.user._id });
       role = req.session.user.role;
-      console.log("--------------------------------------Logged-in user's crafts:", curr_user_crafts, "\nRole:", role);
     }
 
-    res.render('marketplace', { crafts, states, curr_user_crafts, ...(role && { role }) ,selectedState: req.query.state || '' });
+    res.render('marketplace', {
+      crafts,
+      states,
+      curr_user_crafts,
+      selectedState,
+      searchQuery,
+      ...(role && { role })
+    });
+
   } catch (err) {
-    res.status(500).send('Server error: ',err);
+    console.error(err);
+    res.status(500).send('Server error');
   }
 };
 

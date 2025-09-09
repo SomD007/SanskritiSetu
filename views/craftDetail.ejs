@@ -13,11 +13,65 @@
       <a class="text-white bg-gradient-to-r from-purple-500 to-pink-500 hover:bg-gradient-to-l focus:ring-4 focus:outline-none focus:ring-purple-200 dark:focus:ring-purple-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2" href="/ai/<%= craft._id %>">Learn About This Craft (AI)</a>
     </div>
     <br>
-    <div>
+    <div class="flex items-center gap-4 mt-4">
+
+      <!-- Add to Cart Form (POST) -->
+      <form method="POST" action="/marketplace/<%= craft._id %>/add-to-cart">
+        <button type="submit" title="Add to Cart" class="p-3 bg-yellow-500 rounded-full hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-300">
+          <!-- Cart SVG Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.293 1.293a1 1 0 00-.293.707V16a1 1 0 001 1h12a1 1 0 001-1v-.293a1 1 0 00-.293-.707L17 13M9 21h.01M15 21h.01" />
+          </svg>
+        </button>
+      </form>
+
       <form method="GET" action="/marketplace/<%= craft._id %>/buy">
         <button class="py-3 px-4 my-X bg-blue-600 border-blue-700" style="color: white;">Buy Now</button>
       </form>
+
+
+       <!-- See How It's Made Button (GET) -->
+  <form method="GET" action="/marketplace/<%= craft._id %>/process">
+    <button class="py-3 px-4 bg-green-600 border-green-700 text-white rounded-md hover:bg-green-700">
+      See How It's Made
+    </button>
+  </form>
     </div>
     
   </div>
 </div>
+
+
+<!-- Know About the Craft Maker -->
+<% if (craft.seller) { %>
+  <section class="mt-12 p-6 bg-amber-50 rounded-lg shadow">
+    <h2 class="text-2xl font-bold text-amber-800 mb-4">Know about the Craft Maker</h2>
+    
+    <div class="flex flex-col md:flex-row gap-6 items-start">
+      <!-- Optional: Add a default image or icon -->
+      <div class="flex-shrink-0">
+        <img src="https://as2.ftcdn.net/jpg/00/65/77/27/1000_F_65772719_A1UV5kLi5nCEWI0BNLLiFaBPEkUbv5Fv.webp" alt="Artisan" class="w-32 h-32 object-cover rounded-full shadow" />
+      </div>
+
+      <div>
+        <p class="text-lg font-semibold text-gray-800 mb-2">
+          <%= craft.seller.name %> from <%= craft.seller.village || 'a rural area' %>, <%= craft.seller.state %>
+        </p>
+
+        <% if (craft.seller.pincode) { %>
+          <p class="text-sm text-gray-600 mb-2">Pincode: <%= craft.seller.pincode %></p>
+        <% } %>
+
+        <% if (craft.seller.bio) { %>
+          <p class="text-gray-700 leading-relaxed text-justify">
+            <%= craft.seller.bio %>
+          </p>
+        <% } else { %>
+          <p class="text-gray-600 italic">No bio available for this artisan yet.</p>
+        <% } %>
+      </div>
+    </div>
+  </section>
+<% } %>
+

@@ -9,7 +9,7 @@ CORS(app)  # Enable CORS
 # 🔑 Replace with your OpenRouter key
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
-    api_key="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"
+    api_key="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"
 )
 
 def translate_message(user_message, lang):
